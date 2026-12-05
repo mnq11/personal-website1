@@ -130,8 +130,8 @@ export const profile = {
       ar: 'أنا مطوّر برمجيات متكاملة أحبّ المشكلات التي تبدو فوضوية في البداية: متطلبات متشابكة، وبيانات لا تتّسق، وعمليات لم يوثّقها أحد. عملي هو تحويل ذلك إلى برمجيات سهلة الاستخدام وسهلة الصيانة.',
     },
     {
-      en: 'I studied at Kristianstad University: a bachelor’s in software engineering in 2022, then a master’s in computer science focused on machine learning, finishing in 2025 with a thesis on an AI-assisted tool for creating children’s books that passed with distinction. Today I lead development at the start-up Hlkat Wsl and take on freelance projects.',
-      ar: 'درست في جامعة كريستيانستاد: بكالوريوس هندسة البرمجيات عام 2022، ثم ماجستير علوم الحاسوب بتركيز على تعلّم الآلة أنهيته عام 2025 برسالة عن أداة مدعومة بالذكاء الاصطناعي لتأليف كتب الأطفال نالت تقدير "ناجح بامتياز". أقود اليوم التطوير في الشركة الناشئة Hlkat Wsl وأعمل على مشاريع مستقلة.',
+      en: 'I have lived in Sweden for years, and it is where I studied and began my career. I studied at Kristianstad University: a bachelor’s in software engineering in 2022, then a master’s in computer science focused on machine learning, finishing in 2025 with a thesis on an AI-assisted tool for creating children’s books that passed with distinction. Today I lead development at the start-up Hlkat Wsl and take on freelance projects.',
+      ar: 'عشت في السويد سنوات، وفيها درست وبدأت مسيرتي المهنية. درست في جامعة كريستيانستاد: بكالوريوس هندسة البرمجيات عام 2022، ثم ماجستير علوم الحاسوب بتركيز على تعلّم الآلة أنهيته عام 2025 برسالة عن أداة مدعومة بالذكاء الاصطناعي لتأليف كتب الأطفال نالت تقدير "ناجح بامتياز". أقود اليوم التطوير في الشركة الناشئة Hlkat Wsl وأعمل على مشاريع مستقلة.',
     },
     {
       en: 'Alongside software, I have worked for years as a support worker with children affected by war and with special needs. It taught me to listen first, stay calm under pressure, and act as a bridge between languages and cultures, which is most of what good engineering asks for.',
