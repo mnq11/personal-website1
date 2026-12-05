@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mohammedn.info/sitemap.xml
+Sitemap: https://personal-website1-git-main-bahravion.vercel.app/sitemap.xml
