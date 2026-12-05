@@ -475,7 +475,6 @@ export const projects: Project[] = [
     featured: true,
     kind: 'web',
     start: '2023-01',
-    url: 'https://www.joltna.com/',
     summary: {
       en: 'Rental platform for houses and entertainment venues, with booking, cancellation and pricing that adapts to the property and the stay.',
       ar: 'منصة لتأجير المنازل وأماكن الترفيه، مع الحجز والإلغاء وتسعير يتكيّف مع خصائص العقار ومدة الإقامة.',
@@ -497,7 +496,6 @@ export const projects: Project[] = [
     kind: 'web',
     start: '2023-03',
     end: '2023-04',
-    url: 'https://www.hlkatwsl.com/',
     summary: {
       en: 'Website for a public relations firm covering media and government relations, content creation and public affairs. I built it full stack.',
       ar: 'موقع لشركة علاقات عامة يغطي العلاقات الإعلامية والحكومية وصناعة المحتوى والشؤون العامة. بنيته بالكامل من الواجهة إلى الخادم.',

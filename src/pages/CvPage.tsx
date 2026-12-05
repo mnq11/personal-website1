@@ -62,7 +62,14 @@ export function CvPage({ style }: { style: CvStyle }) {
           <a className={styles.download} href={`/downloads/${cvFileName(style, language)}`} download>
             {l(UI.download)}
           </a>
-          <button type="button" onClick={() => window.print()}>
+          <button
+            type="button"
+            onClick={() => {
+              // Open the pre-built PDF so the printed page matches the design in every browser.
+              const win = window.open(`/downloads/${cvFileName(style, language)}`, '_blank', 'noopener');
+              if (!win) window.print();
+            }}
+          >
             {l(UI.print)}
           </button>
         </span>

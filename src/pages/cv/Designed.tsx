@@ -65,6 +65,18 @@ export function Designed({ cv }: { cv: CvModel }) {
         </section>
 
         <section className={styles.block}>
+          <h2>{l(CV_LABELS.languages)}</h2>
+          <ul className={styles.langs}>
+            {cv.languages.map((item) => (
+              <li key={item.name}>
+                <strong>{item.name}</strong>
+                <span>{item.level}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.block}>
           <h2>{l(CV_LABELS.skills)}</h2>
           {cv.skillGroups.map((group) => (
             <div key={group.label} className={styles.group}>
@@ -185,18 +197,6 @@ export function Designed({ cv }: { cv: CvModel }) {
               <p className={styles.text}>{certificate.lines[0]}</p>
             </div>
           ))}
-        </section>
-
-        <section className={styles.block}>
-          <h2>{l(CV_LABELS.languages)}</h2>
-          <ul className={styles.langs}>
-            {cv.languages.map((item) => (
-              <li key={item.name}>
-                <strong>{item.name}</strong>
-                <span>{item.level}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section className={styles.block}>
