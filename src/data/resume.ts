@@ -183,7 +183,7 @@ export const socials: SocialProfile[] = [
   },
   { network: 'devto', label: 'DEV', handle: 'mnq11', url: 'https://dev.to/mnq11' },
   { network: 'x', label: 'X', handle: 'MohammedlNabil', url: 'https://x.com/MohammedlNabil' },
-  { network: 'web', label: 'Website', handle: 'mohammedn.info', url: 'https://www.mohammedn.info/' },
+  { network: 'web', label: 'Website', handle: 'personal-website1-git-main-bahravion.vercel.app', url: 'https://personal-website1-git-main-bahravion.vercel.app/' },
 ];
 
 export const roles: Role[] = [
