@@ -154,8 +154,8 @@ export const profile = {
     { en: 'Dogs', ar: 'الكلاب' },
   ] satisfies Localized[],
   background: {
-    en: 'I grew up in Yemen, lived in Egypt and Saudi Arabia, and have worked in several multicultural environments, which taught me to adapt quickly.',
-    ar: 'نشأت في اليمن وعشت في مصر والسعودية، وعملت في بيئات متعددة الثقافات، فتعلّمت التكيّف بسرعة.',
+    en: 'I grew up in Yemen, lived in Egypt, Saudi Arabia and Sweden, and have worked in several multicultural environments, which taught me to adapt quickly.',
+    ar: 'نشأت في اليمن وعشت في مصر والسعودية والسويد، وعملت في بيئات متعددة الثقافات، فتعلّمت التكيّف بسرعة.',
   },
   traits: [
     { en: 'Creative', ar: 'مبدع' },

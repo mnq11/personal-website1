@@ -64,7 +64,7 @@ export function Designed({ cv }: { cv: CvModel }) {
           ))}
         </section>
 
-        <section className={styles.block}>
+        <section className={`${styles.block} ${styles.keep}`}>
           <h2>{l(CV_LABELS.languages)}</h2>
           <ul className={styles.langs}>
             {cv.languages.map((item) => (
