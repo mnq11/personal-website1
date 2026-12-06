@@ -24,9 +24,13 @@
   min-height: 4.5rem;
   margin-block-start: 1rem;
   padding: 0.9rem 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--radius-m);
-  background: rgb(15 34 51 / 0.6);
+  background:
+    linear-gradient(rgb(15 34 51 / 0.72), rgb(15 34 51 / 0.72)) padding-box,
+    var(--edge) border-box;
+  box-shadow: var(--lift);
+  backdrop-filter: blur(10px);
 }
 
 .readoutTitle {

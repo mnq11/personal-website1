@@ -22,18 +22,21 @@ interface ProjectRingProps {
   onSelect: (index: number) => void;
 }
 
-const PANEL_W = 3.2;
-const PANEL_H = 2;
+const PANEL_W = 3.6;
+const PANEL_H = 2.25;
+/** The card is drawn in a 1024 x 640 space and rasterised at this multiple, so small text stays sharp. */
+const SHARPNESS = 1.5;
 
 /** Draws one project card: accent edge, kind, name, years and a row of stack chips. */
 function drawPanel(panel: PanelData): CanvasTexture {
   const w = 1024;
   const h = 640;
   const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = w * SHARPNESS;
+  canvas.height = h * SHARPNESS;
   const c = canvas.getContext('2d');
   if (c) {
+    c.scale(SHARPNESS, SHARPNESS);
     const gradient = c.createLinearGradient(0, 0, w, h);
     gradient.addColorStop(0, '#102a3f');
     gradient.addColorStop(1, '#0a1826');
@@ -41,7 +44,12 @@ function drawPanel(panel: PanelData): CanvasTexture {
     c.beginPath();
     c.roundRect(0, 0, w, h, 36);
     c.fill();
-    c.strokeStyle = 'rgba(158,190,214,0.28)';
+    // Gradient edge: a bright catch at the top-left that fades to a teal breath and then almost nothing.
+    const edge = c.createLinearGradient(0, 0, w, h);
+    edge.addColorStop(0, 'rgba(232,239,243,0.55)');
+    edge.addColorStop(0.45, 'rgba(92,214,191,0.26)');
+    edge.addColorStop(1, 'rgba(232,239,243,0.08)');
+    c.strokeStyle = edge;
     c.lineWidth = 3;
     c.stroke();
 
@@ -95,7 +103,7 @@ function drawPanel(panel: PanelData): CanvasTexture {
   }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.anisotropy = 8;
   return texture;
 }
 

@@ -212,7 +212,13 @@ export const vertexShader = /* glsl */ `
     vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * viewPosition;
 
-    float size = uSize * (0.55 + aSeed * 0.9) * mix(1.7, 1.0, lit) * mix(1.0, 0.8, worldAmt);
+    // A slow band of warm light crosses the name every so often, catching the particles it passes over
+    // like a shaft of light moving across a sculpted surface. Off entirely for reduced motion.
+    float sweepX = position.x / max(uField.x, 0.001) + position.y * 0.05;
+    float sweepAt = -0.5 + 1.9 * fract(t * 0.055);
+    float band = exp(-pow((sweepX - sweepAt) * 5.5, 2.0)) * inName * (1.0 - greet) * uMotion;
+
+    float size = uSize * (0.55 + aSeed * 0.9) * mix(1.7, 1.0, lit) * mix(1.0, 0.8, worldAmt) * (1.0 + band * 0.62);
     gl_PointSize = size * uPixelRatio * (10.0 / -viewPosition.z);
 
     // Aurora gradient across the screen, with a rare saffron spark.
@@ -223,12 +229,13 @@ export const vertexShader = /* glsl */ `
     vec3 color = mix(teal, violet, smoothstep(0.1, 0.9, across));
     color = mix(color, saffron, step(0.972, aSeed));
     color = mix(color, vec3(0.93, 0.96, 0.98), push * 0.7);
+    color = mix(color, vec3(1.0, 0.9, 0.7), band * 0.62);
     vec3 accent = mix(worldAccent(fromId), worldAccent(toId), between);
     color = mix(color, accent, worldAmt * 0.6);
     vColor = color;
 
     float twinkle = 0.75 + 0.25 * sin(t * (1.0 + aSeed * 2.0) + aSeed * 40.0) * uMotion;
-    vAlpha = mix(0.5, 0.95, lit) * mix(uDim, 1.0, greet) * (0.5 + 0.5 * aSeed) * twinkle * mix(1.0, uWorldGain, worldAmt);
+    vAlpha = mix(0.5, 0.95, lit) * mix(uDim, 1.0, greet) * (0.5 + 0.5 * aSeed) * twinkle * mix(1.0, uWorldGain, worldAmt) + band * 0.3;
   }
 `;
 
