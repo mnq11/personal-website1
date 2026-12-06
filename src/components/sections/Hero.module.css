@@ -118,3 +118,43 @@
     display: none;
   }
 }
+
+/* The opening sequence: after the name assembles, the lines arrive one by one. */
+.greeting,
+.role,
+.intro,
+.actions {
+  animation: arrive 1.1s var(--ease-out) both;
+}
+
+.greeting {
+  animation-delay: 2.6s;
+}
+
+.role {
+  animation-delay: 2.8s;
+}
+
+.intro {
+  animation-delay: 3s;
+}
+
+.actions {
+  animation-delay: 3.3s;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting,
+  .role,
+  .intro,
+  .actions {
+    animation: none;
+  }
+}

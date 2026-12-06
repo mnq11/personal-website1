@@ -134,3 +134,23 @@
     transform: none;
   }
 }
+
+/* Rack focus: each heading starts soft and wide-spaced and pulls into focus as it rises into view.
+   Browsers without scroll-driven animations simply show the heading sharp. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .title {
+      animation: rack-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes rack-focus {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(1.2rem) scale(1.04);
+  }
+}

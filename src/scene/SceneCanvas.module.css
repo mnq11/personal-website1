@@ -3,7 +3,21 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
   animation: reveal 1.2s ease-out both;
+}
+
+/* Scale the canvas element itself: scaling an ancestor would make the 3D layer measure the wrong size. */
+.layer canvas {
+  transform-origin: 50% 55%;
+  animation: dolly 4.2s var(--ease-out) both;
+}
+
+/* The opening push-in: the whole scene settles toward the viewer as the title sequence ends. */
+@keyframes dolly {
+  from {
+    transform: scale(1.16);
+  }
 }
 
 @keyframes reveal {
@@ -13,8 +27,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer {
+  .layer,
+  .layer canvas {
     animation: none;
+    transform: none;
   }
 }
 

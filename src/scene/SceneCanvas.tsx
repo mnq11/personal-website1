@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { useMediaQuery, usePrefersReducedMotion } from '../hooks/useMediaQuery';
 import { isLowPower } from '../lib/devicePower';
 import type { Language } from '../i18n/types';
+import { Atmosphere } from './Atmosphere';
 import { AuroraBackdrop } from './AuroraBackdrop';
 import { JourneyField } from './JourneyField';
 import { ParticleName } from './ParticleName';
@@ -28,6 +29,7 @@ export default function SceneCanvas({ language, onReady }: SceneCanvasProps) {
         gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
       >
         <AuroraBackdrop reducedMotion={reducedMotion} quality={compact || lowPower ? 3 : 5} />
+        <Atmosphere reducedMotion={reducedMotion} compact={compact || lowPower} />
         <JourneyField reducedMotion={reducedMotion} compact={compact || lowPower} />
         <ParticleName
           language={language}
