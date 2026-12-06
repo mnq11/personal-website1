@@ -42,7 +42,18 @@ export function SiteHeader() {
       <div ref={progress} className={styles.progress} aria-hidden="true" />
       <div className={styles.bar}>
         <a href="#top" className={styles.wordmark} onClick={() => setMenuOpen(false)}>
-          {profile.name[language]}
+          <svg className={styles.mark} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path
+              d="M10 46V18l14 17 14-17v28M38 18l16 28V18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path d="M10 55h44" stroke="var(--saffron, #f2b544)" strokeWidth="3.4" strokeLinecap="round" />
+          </svg>
+          <span className={styles.wordText}>{profile.name[language]}</span>
         </a>
 
         <nav aria-label={t.a11y.primaryNav} className={styles.nav} data-open={menuOpen}>

@@ -32,11 +32,10 @@
 }
 
 .title {
-  font-size: var(--step-4);
-  font-weight: 560;
-  /* Readex Pro's hyper-expansion axis gives section titles a broad, horizon-like stance. */
-  font-variation-settings: 'HEXP' 100;
-  letter-spacing: -0.01em;
+  /* Cormorant runs small for its size, so titles are set larger than the scale step. */
+  font-size: calc(var(--step-4) * 1.18);
+  font-weight: 500;
+  letter-spacing: -0.012em;
   line-height: 1;
 }
 
@@ -63,11 +62,6 @@
   }
 }
 
-@media (max-width: 480px) {
-  .title {
-    font-variation-settings: 'HEXP' 70;
-  }
-}
 
 /* Chapter number above each title: a small index with a rule that draws in. */
 .chapter {

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, SRGBColorSpace, type Group, type Mesh, type MeshBasicMaterial } from 'three';
 import { fontsReady } from '../kit/labels';
 import { SceneFrame } from '../kit/SceneFrame';
-import { FONT_FAMILY, css } from '../kit/theme';
+import { FONT_DISPLAY, FONT_FAMILY, css } from '../kit/theme';
 import { useDragRotation } from '../kit/useDragRotation';
 
 export interface PanelData {
@@ -59,24 +59,24 @@ function drawPanel(panel: PanelData): CanvasTexture {
     c.textBaseline = 'alphabetic';
 
     c.fillStyle = panel.accent;
-    c.font = `500 40px "${FONT_FAMILY}", sans-serif`;
+    c.font = `500 40px ${FONT_FAMILY}`;
     c.fillText(panel.kind, x, 120);
 
     c.fillStyle = css.snow;
     let size = 104;
-    c.font = `600 ${size}px "${FONT_FAMILY}", sans-serif`;
+    c.font = `600 ${size}px ${FONT_DISPLAY}`;
     while (c.measureText(panel.name).width > w - 144 && size > 56) {
       size -= 4;
-      c.font = `600 ${size}px "${FONT_FAMILY}", sans-serif`;
+      c.font = `600 ${size}px ${FONT_DISPLAY}`;
     }
     c.fillText(panel.name, x, 300);
 
     c.fillStyle = css.mist;
-    c.font = `400 40px "${FONT_FAMILY}", sans-serif`;
+    c.font = `400 40px ${FONT_FAMILY}`;
     c.fillText(panel.years, x, 370);
 
     // Stack chips along the bottom, laid out in reading direction.
-    c.font = `500 32px "${FONT_FAMILY}", sans-serif`;
+    c.font = `500 32px ${FONT_FAMILY}`;
     c.direction = 'ltr';
     let cursor = rtl ? w - 72 : 72;
     for (const item of panel.stack.slice(0, 4)) {

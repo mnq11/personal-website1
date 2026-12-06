@@ -108,7 +108,7 @@ export function sampleText(options: TextSampleOptions): Float32Array {
   const { lines, fontFamily, fontWeight = 700, direction, count, boxAspect, random } = options;
   const fontSize = 200;
   const lineHeight = fontSize * 1.18;
-  const font = `${fontWeight} ${fontSize}px "${fontFamily}", system-ui, sans-serif`;
+  const font = `${fontWeight} ${fontSize}px ${fontFamily}`;
 
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });

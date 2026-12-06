@@ -43,7 +43,7 @@ export function makeLabel(text: string, options: LabelOptions = {}): Label {
 
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
-  const font = `${weight} ${size}px "${FONT_FAMILY}", system-ui, sans-serif`;
+  const font = `${weight} ${size}px ${FONT_FAMILY}`;
   const dotSpace = dot ? size * 0.55 : 0;
   let width = size * 4;
   if (context) {
@@ -92,8 +92,8 @@ export function makeLabel(text: string, options: LabelOptions = {}): Label {
 /** Resolves once the web font can be used on a canvas, so labels never render in a fallback face. */
 export function fontsReady(sample: string): Promise<void> {
   return Promise.all([
-    document.fonts.load(`500 64px "${FONT_FAMILY}"`, sample),
-    document.fonts.load(`700 64px "${FONT_FAMILY}"`, sample),
+    document.fonts.load(`500 64px ${FONT_FAMILY}`, sample),
+    document.fonts.load(`700 64px ${FONT_FAMILY}`, sample),
   ])
     .then(() => undefined)
     .catch(() => undefined);
