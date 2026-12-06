@@ -4,7 +4,6 @@ import { isLowPower } from '../lib/devicePower';
 import type { Language } from '../i18n/types';
 import { Atmosphere } from './Atmosphere';
 import { AuroraBackdrop } from './AuroraBackdrop';
-import { HeroMark } from './HeroMark';
 import { JourneyField } from './JourneyField';
 import { ParticleName } from './ParticleName';
 import styles from './SceneCanvas.module.css';
@@ -32,7 +31,6 @@ export default function SceneCanvas({ language, onReady }: SceneCanvasProps) {
         <AuroraBackdrop reducedMotion={reducedMotion} quality={compact || lowPower ? 3 : 5} />
         <Atmosphere reducedMotion={reducedMotion} compact={compact || lowPower} />
         <JourneyField reducedMotion={reducedMotion} compact={compact || lowPower} />
-        <HeroMark reducedMotion={reducedMotion} compact={compact} />
         <ParticleName
           language={language}
           reducedMotion={reducedMotion}
