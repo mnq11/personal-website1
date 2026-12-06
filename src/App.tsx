@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Ask } from './components/ask/Ask';
+import { Cinema } from './components/fx/Cinema';
 import { Cursor } from './components/fx/Cursor';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { SiteHeader } from './components/layout/SiteHeader';
@@ -46,6 +47,7 @@ export function App() {
       </main>
       <SiteFooter />
       <Ask />
+      <Cinema sceneStatus={sceneStatus} />
       <Cursor />
     </FocusProvider>
   );
