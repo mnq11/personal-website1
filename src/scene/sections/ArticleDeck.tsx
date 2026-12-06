@@ -69,15 +69,15 @@ function drawCard(card: ArticleCard, accent: string): CanvasTexture {
     c.textAlign = 'left';
     c.direction = 'ltr';
     c.fillStyle = accent;
-    c.font = `500 34px "${FONT_FAMILY}", sans-serif`;
+    c.font = `500 34px ${FONT_FAMILY}`;
     c.fillText(`#${card.tag}`, 56, 120);
 
     c.fillStyle = css.snow;
-    c.font = `600 56px "${FONT_FAMILY}", sans-serif`;
+    c.font = `600 56px ${FONT_FAMILY}`;
     wrap(c, card.title, w - 112, 3).forEach((line, i) => c.fillText(line, 56, 206 + i * 68));
 
     c.fillStyle = css.mist;
-    c.font = `400 32px "${FONT_FAMILY}", sans-serif`;
+    c.font = `400 32px ${FONT_FAMILY}`;
     c.fillText(card.meta, 56, h - 52);
   }
   const texture = new CanvasTexture(canvas);

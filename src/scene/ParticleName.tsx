@@ -5,10 +5,11 @@ import { profile } from '../data/resume';
 import type { Language } from '../i18n/types';
 import { createRandom, sampleField, sampleSeeds, sampleText } from './sampling';
 import { journeyState } from './journey';
+import { FONT_DISPLAY } from './kit/theme';
 import { placeFromScroll, WORLD_SECTIONS, worldAmount, worldVisibility } from './world';
 import { fragmentShader, vertexShader } from './shaders';
 
-const FONT_FAMILY = 'Readex Pro Variable';
+const FONT_FAMILY = FONT_DISPLAY;
 /** Seconds each script stays on screen before morphing into the other. */
 const HOLD_SECONDS = 4.2;
 const MORPH_SECONDS = 2.4;
@@ -54,9 +55,9 @@ function useCloud(count: number, compact: boolean): Cloud | null {
     const boxAspect = compact ? 0.78 : 0.24;
 
     Promise.all([
-      document.fonts.load(`700 200px "${FONT_FAMILY}"`, latinText.join(' ')),
-      document.fonts.load(`700 200px "${FONT_FAMILY}"`, arabicText.join(' ')),
-      document.fonts.load(`700 200px "${FONT_FAMILY}"`, profile.greeting.lines.join(' ')),
+      document.fonts.load(`700 200px ${FONT_FAMILY}`, latinText.join(' ')),
+      document.fonts.load(`700 200px ${FONT_FAMILY}`, arabicText.join(' ')),
+      document.fonts.load(`700 200px ${FONT_FAMILY}`, profile.greeting.lines.join(' ')),
     ])
       .catch(() => undefined)
       .then(() => {

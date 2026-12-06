@@ -11,9 +11,8 @@
 }
 
 .title {
-  font-size: var(--step-5);
-  font-weight: 560;
-  font-variation-settings: 'HEXP' 100;
+  font-size: calc(var(--step-5) * 1.12);
+  font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.02;
 }
@@ -81,11 +80,9 @@
   }
 }
 
-/* Fully expanded letters need room; narrow screens get a slightly tighter stance instead of broken words. */
 @media (max-width: 560px) {
   .title {
-    font-size: clamp(2.25rem, 1rem + 6.5vw, 2.75rem);
-    font-variation-settings: 'HEXP' 55;
+    font-size: clamp(2.5rem, 1rem + 7.5vw, 3.1rem);
   }
 }
 

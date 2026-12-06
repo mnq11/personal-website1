@@ -46,8 +46,10 @@ export function Compact({ cv }: { cv: CvModel }) {
               <span className={styles.when}>{certificate.when}</span>
             </div>
           ))}
-          <h2>{l(CV_LABELS.languages)}</h2>
-          <p>{cv.languages.map((item) => `${item.name}: ${item.level}`).join(' | ')}</p>
+          <div className={styles.row}>
+            <h2>{l(CV_LABELS.languages)}</h2>
+            <p>{cv.languages.map((item) => `${item.name}: ${item.level}`).join(' | ')}</p>
+          </div>
         </div>
         <div>
           <h2>{l(CV_LABELS.projects)}</h2>

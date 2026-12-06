@@ -15,7 +15,9 @@ export const palette = {
   rose: new Color('#ff8fa3'),
 } as const;
 
-export const FONT_FAMILY = 'Readex Pro Variable';
+/** Canvas font stacks, quoted and ready to drop into a font shorthand. Amiri covers Arabic glyphs the Latin faces lack. */
+export const FONT_FAMILY = '"Source Serif 4 Variable", "Amiri", Georgia, serif';
+export const FONT_DISPLAY = '"Cormorant Garamond Variable", "Amiri", Georgia, serif';
 
 /** Shared Canvas settings for section scenes. */
 const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;

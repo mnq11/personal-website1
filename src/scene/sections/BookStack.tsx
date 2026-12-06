@@ -58,7 +58,7 @@ function drawSpine(book: BookData, cover: string): CanvasTexture {
       c.fillRect(w * 0.06 + 28, 0, 6, h);
     }
     const size = Math.min(h * 0.58, 46);
-    c.font = `500 ${size}px "${FONT_FAMILY}", sans-serif`;
+    c.font = `500 ${size}px ${FONT_FAMILY}`;
     c.fillStyle = 'rgba(232,239,243,0.92)';
     c.textBaseline = 'middle';
     c.direction = book.direction;
