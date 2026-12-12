@@ -13,6 +13,7 @@ import {
 } from 'three';
 import { fontsReady, makeLabel, type Label } from '../kit/labels';
 import { SceneFrame } from '../kit/SceneFrame';
+import { Studio } from '../kit/Studio';
 import { css } from '../kit/theme';
 import { useDragRotation } from '../kit/useDragRotation';
 import { useFitCamera } from '../kit/useFitCamera';
@@ -51,7 +52,13 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
     void fontsReady([centre, ...links.map((link) => link.label)].join(' ')).then(() => {
       if (!live) return;
       setLabels({
-        centre: makeLabel(centre, { size: 56, weight: 600, color: css.snow, background: 'rgba(8,21,33,0.92)', border: css.saffron }),
+        centre: makeLabel(centre, {
+          size: 56,
+          weight: 600,
+          color: css.snow,
+          background: 'rgba(8,21,33,0.92)',
+          border: css.saffron,
+        }),
         links: links.map((link) => makeLabel(link.label, { size: 52, weight: 500, color: css.snow })),
       });
     });
@@ -104,7 +111,14 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
   return (
     <group ref={group}>
       <points geometry={ring}>
-        <pointsMaterial size={0.04} color={css.teal} transparent opacity={0.6} blending={AdditiveBlending} depthWrite={false} />
+        <pointsMaterial
+          size={0.04}
+          color={css.teal}
+          transparent
+          opacity={0.6}
+          blending={AdditiveBlending}
+          depthWrite={false}
+        />
       </points>
       <mesh
         ref={core}
@@ -119,17 +133,19 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
         }}
       >
         <icosahedronGeometry args={[0.62, 1]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={css.saffron}
           emissive={css.saffron}
-          emissiveIntensity={0.55}
-          roughness={0.3}
-          metalness={0.3}
-          wireframe
+          emissiveIntensity={0.18}
+          roughness={0.2}
+          metalness={0.9}
+          clearcoat={1}
+          flatShading
+          envMapIntensity={1.4}
         />
       </mesh>
       <sprite renderOrder={50} scale={[0.3 * labels.centre.aspect, 0.3, 1]} position={[0, 0, 0]}>
-        <spriteMaterial map={labels.centre.texture} transparent depthTest={false} />
+        <spriteMaterial map={labels.centre.texture} transparent depthTest={false} toneMapped={false} />
       </sprite>
       {links.map((link, i) => {
         const angle = (i / links.length) * Math.PI * 2 + 0.4;
@@ -152,8 +168,16 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
                 if (state.current.travel < 6) window.open(link.url, '_blank', 'noopener,noreferrer');
               }}
             >
-              <sphereGeometry args={[1, 24, 24]} />
-              <meshStandardMaterial color={new Color(link.accent)} emissive={new Color(link.accent)} emissiveIntensity={0.35} roughness={0.35} />
+              <sphereGeometry args={[1, 48, 32]} />
+              <meshPhysicalMaterial
+                color={new Color(link.accent)}
+                emissive={new Color(link.accent)}
+                emissiveIntensity={0.2}
+                roughness={0.22}
+                metalness={0.5}
+                clearcoat={1}
+                envMapIntensity={1.3}
+              />
             </mesh>
             <sprite
               ref={(sprite) => {
@@ -161,7 +185,7 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
               }}
               position={[0, -0.62, 0]}
             >
-              <spriteMaterial map={label.texture} transparent depthWrite={false} />
+              <spriteMaterial map={label.texture} transparent depthWrite={false} toneMapped={false} />
             </sprite>
           </group>
         );
@@ -173,8 +197,9 @@ function Orbits({ centre, links, onCentre }: SocialOrbitsProps) {
 export default function SocialOrbits(props: SocialOrbitsProps) {
   return (
     <SceneFrame fov={38} position={[0, 0, 7.8]}>
-      <ambientLight intensity={0.9} />
-      <pointLight position={[3, 4, 5]} intensity={40} />
+      <Studio />
+      <ambientLight intensity={0.4} />
+      <pointLight position={[3, 4, 5]} intensity={40} color="#fff0dd" />
       <Orbits {...props} />
     </SceneFrame>
   );
