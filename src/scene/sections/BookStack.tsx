@@ -1,16 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import {
-  BoxGeometry,
-  CanvasTexture,
-  Color,
-  MeshStandardMaterial,
-  SRGBColorSpace,
-  type Group,
-  type Mesh,
-} from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { CanvasTexture, Color, MeshPhysicalMaterial, SRGBColorSpace, type Group, type Mesh } from 'three';
 import { fontsReady } from '../kit/labels';
 import { SceneFrame } from '../kit/SceneFrame';
+import { Studio } from '../kit/Studio';
 import { createRandom } from '../sampling';
 import { FONT_FAMILY } from '../kit/theme';
 import { useDragRotation } from '../kit/useDragRotation';
@@ -75,8 +69,8 @@ function drawSpine(book: BookData, cover: string): CanvasTexture {
 
 interface BuiltBook {
   code: string;
-  geometry: BoxGeometry;
-  materials: MeshStandardMaterial[];
+  geometry: RoundedBoxGeometry;
+  materials: MeshPhysicalMaterial[];
   y: number;
   yaw: number;
   width: number;
@@ -100,7 +94,7 @@ function Stack({ books, active, onHover }: BookStackProps) {
   const built = useMemo<BuiltBook[]>(() => {
     if (!ready) return [];
     const random = createRandom(222);
-    const pages = new MeshStandardMaterial({ color: new Color('#e9e2cf'), roughness: 0.95 });
+    const pages = new MeshPhysicalMaterial({ color: new Color('#e9e2cf'), roughness: 0.95 });
     let y = 0;
     return books.map((book, i) => {
       const thickness = book.credits * UNIT;
@@ -108,11 +102,22 @@ function Stack({ books, active, onHover }: BookStackProps) {
       const depth = DEPTH - random() * 0.35;
       const palette = covers[book.cycle];
       const cover = palette[i % palette.length] ?? '#1c4a63';
-      const coverMaterial = new MeshStandardMaterial({ color: new Color(cover), roughness: 0.7 });
-      const spine = new MeshStandardMaterial({ map: drawSpine(book, cover), roughness: 0.6 });
+      const coverMaterial = new MeshPhysicalMaterial({
+        color: new Color(cover),
+        roughness: 0.42,
+        clearcoat: 0.6,
+        clearcoatRoughness: 0.3,
+        envMapIntensity: 1,
+      });
+      const spine = new MeshPhysicalMaterial({
+        map: drawSpine(book, cover),
+        roughness: 0.4,
+        clearcoat: 0.5,
+        envMapIntensity: 0.9,
+      });
       // Box faces: +x, -x, +y, -y, +z, -z. The spine faces the viewer (+z); pages show on the far edges.
       const materials = [pages, pages, coverMaterial, coverMaterial, spine, pages];
-      const geometry = new BoxGeometry(width, thickness, depth);
+      const geometry = new RoundedBoxGeometry(width, thickness, depth, 3, Math.min(0.03, thickness * 0.3));
       const placed: BuiltBook = {
         code: book.code,
         geometry,
@@ -183,8 +188,9 @@ function Stack({ books, active, onHover }: BookStackProps) {
 export default function BookStack(props: BookStackProps) {
   return (
     <SceneFrame fov={36} position={[0, 0, 12.5]}>
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[3, 6, 5]} intensity={2.2} />
+      <Studio />
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[3, 6, 5]} intensity={2.2} color="#fff0dd" />
       <directionalLight position={[-4, 2, -3]} intensity={0.6} color="#9c8cff" />
       <Stack {...props} />
     </SceneFrame>

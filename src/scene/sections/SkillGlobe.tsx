@@ -12,6 +12,7 @@ import {
 import type { Skill, SkillDomain } from '../../data/resume';
 import { fontsReady, makeLabel, type Label } from '../kit/labels';
 import { SceneFrame } from '../kit/SceneFrame';
+import { Studio } from '../kit/Studio';
 import { createRandom } from '../sampling';
 import { css } from '../kit/theme';
 import { useDragRotation } from '../kit/useDragRotation';
@@ -141,12 +142,33 @@ function Globe({ skills, focus, highlight = null }: SkillGlobeProps) {
 
   return (
     <group ref={group}>
+      {/* A dark glass core gives the word cloud something solid to sit around. */}
+      <mesh>
+        <sphereGeometry args={[RADIUS * 0.88, 64, 48]} />
+        <meshPhysicalMaterial
+          color="#0b1c2c"
+          metalness={0.5}
+          roughness={0.2}
+          clearcoat={1}
+          envMapIntensity={1.4}
+          transparent
+          opacity={0.55}
+          depthWrite={false}
+        />
+      </mesh>
       <lineSegments>
         <wireframeGeometry args={[shell]} />
         <lineBasicMaterial color={css.violet} transparent opacity={0.07} depthWrite={false} />
       </lineSegments>
       <points geometry={dust}>
-        <pointsMaterial size={0.03} color={css.teal} transparent opacity={0.6} blending={AdditiveBlending} depthWrite={false} />
+        <pointsMaterial
+          size={0.03}
+          color={css.teal}
+          transparent
+          opacity={0.6}
+          blending={AdditiveBlending}
+          depthWrite={false}
+        />
       </points>
       {labels
         ? ordered.map((skill, i) => {
@@ -168,6 +190,7 @@ function Globe({ skills, focus, highlight = null }: SkillGlobeProps) {
                   transparent
                   opacity={0}
                   depthWrite={false}
+                  toneMapped={false}
                   color={hovered === i || pointedAt === i ? css.saffron : tierStyle[skill.tier].color}
                 />
               </sprite>
@@ -181,6 +204,9 @@ function Globe({ skills, focus, highlight = null }: SkillGlobeProps) {
 export default function SkillGlobe(props: SkillGlobeProps) {
   return (
     <SceneFrame fov={40} position={[0, 0, 9.8]}>
+      <Studio />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[3, 5, 6]} intensity={2} color="#fff0dd" />
       <Globe {...props} />
     </SceneFrame>
   );

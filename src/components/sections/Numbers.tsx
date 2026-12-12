@@ -21,12 +21,11 @@ export function Numbers() {
   const { focus } = useFocus();
 
   const towers = useMemo<TowerData[]>(() => {
-    const top = Math.log(1 + Math.max(...stats.map((stat) => stat.value)));
     return stats.map((stat, i) => ({
       id: stat.id,
       label: t.numbers.labels[stat.id],
       value: format.format(stat.value),
-      height: Math.log(1 + stat.value) / top,
+      count: stat.value,
       accent: ACCENTS[i % ACCENTS.length] ?? css.saffron,
     }));
   }, [stats, t, format]);
